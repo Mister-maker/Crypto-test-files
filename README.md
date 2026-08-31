@@ -1,4 +1,4 @@
-# crypto-test-corpus
+## crypto-test-corpus
 
 A **synthetic** multi-language test corpus for exercising a static-analysis /
 crypto-inventory scanner. Every file is generated to be packed with
