@@ -1,0 +1,51 @@
+file,format,arch,kind,size_mb,crypto_functions,quantum_readiness,quantum_score,security_findings,embedded_objects,strings,secrets,imported_libraries,note
+01-openssl-tls-server.x86_64.elf,ELF,x86_64,exec,1.74,68,partially-ready,2.3,34,9,386,6,libssl.so.3;libcrypto.so.3;libc.so.6;libpthread.so.0,"classic OpenSSL TLS terminator; RSA/ECDSA only, no PQC"
+02-pqc-gateway.x86_64.elf,ELF,x86_64,dyn,2.53,72,partially-ready,56.6,23,10,302,2,liboqs.so.5;libssl.so.3;libcrypto.so.3;libc.so.6,quantum-ready gateway: ML-KEM/ML-DSA plus hybrid key exchange
+03-hybrid-vpn-daemon.x86_64.elf,ELF,x86_64,exec,1.01,54,partially-ready,9.4,23,7,264,4,libcrypto.so.3;liboqs.so.5;libc.so.6,IKEv2 daemon negotiating RFC 9370 additional key exchange
+04-gnupg-agent.x86_64.elf,ELF,x86_64,exec,0.79,44,partially-ready,10.0,23,8,247,7,libgcrypt.so.20;libgpg-error.so.0;libc.so.6,libgcrypt consumer; most gcry_* symbols are statically linked
+05-legacy-cgi-handler.x86.elf,ELF,x86,exec,0.35,26,partially-ready,6.7,38,5,209,9,libcrypto.so.1.0.0;libc.so.6,"worst case: RWX segment, no NX/PIE/RELRO/canary, 16 banned calls"
+06-iot-telemetry-agent.arm.elf,ELF,arm,exec,0.29,30,partially-ready,5.3,27,6,188,8,libmbedtls.so.14;libmbedcrypto.so.7;libc.so.6,ARM IoT agent with hardcoded provisioning keys
+07-plc-runtime.arm.elf,ELF,arm,exec,0.23,0,not-measured,0.0,20,3,152,2,libc.so.6,control runtime with no cryptography at all - quantum readiness should report 'not measured'
+08-router-httpd.mips.elf,ELF,mips,exec,0.24,18,quantum-vulnerable,0.0,31,4,176,6,libcrypto.so.1.0.0;libc.so.0,"big-endian-class embedded web server, busybox lineage"
+09-edge-proxy.aarch64.elf,ELF,aarch64,dyn,3.33,58,partially-ready,14.3,22,8,283,3,libssl.so.3;libcrypto.so.3;libc.so.6,"modern aarch64 reverse proxy, partial PQC rollout"
+10-kms-agent.aarch64.elf,ELF,aarch64,exec,1.91,62,partially-ready,41.3,20,11,305,5,liboqs.so.5;libcrypto.so.3;libpkcs11.so;libc.so.6,key-management agent talking PKCS#11 to an HSM
+11-libcrypto-shim.so.3,ELF,x86_64,so,1.25,79,partially-ready,2.1,27,6,222,2,libcrypto.so.3;libc.so.6,shared object exporting a large classical crypto surface
+12-libpqc.so.1,ELF,x86_64,so,1.52,52,quantum-ready,100.0,5,5,191,1,liboqs.so.5;libc.so.6,pure post-quantum shared library - expect quantum-ready
+13-packed-dropper.x86_64.elf,ELF,x86_64,exec,3.04,12,partially-ready,16.7,26,4,44,4,libc.so.6,"packed, stripped, high-entropy section, nested ELF"
+14-sensor-node.riscv64.elf,ELF,riscv,exec,0.2,24,partially-ready,6.7,15,4,144,4,libmbedcrypto.so.7;libc.so.6,RISC-V sensor firmware image
+15-batch-processor.ppc64.elf,ELF,ppc64,exec,0.49,34,partially-ready,9.5,26,6,205,5,libcrypto.so.1.1;libc.so.6,ppc64 mainframe-adjacent batch job
+16-debug-build-symbols.x86_64.elf,ELF,x86_64,dyn,5.21,90,partially-ready,2.0,39,12,611,11,libcrypto.so.3;libgcrypt.so.20;libc.so.6;libm.so.6,unstripped debug build: very large symbol table
+17-no-crypto-utility.x86_64.elf,ELF,x86_64,exec,0.15,0,not-measured,0.0,4,2,90,0,libc.so.6,negative control: clean binary with no crypto and no secrets
+18-mixed-posture-app.x86_64.elf,ELF,x86_64,dyn,6.68,96,partially-ready,49.2,29,14,428,8,libcrypto.so.3;liboqs.so.5;libwolfssl.so.35;libsodium.so.23;libc.so.6,"deliberately mixed: strong, broken, PQC and hybrid side by side"
+19-static-monolith.x86_64.elf,ELF,x86_64,exec,42.35,120,partially-ready,1.6,44,16,710,10,,statically linked monolith - almost every symbol is internal
+20-huge-appliance-image.x86_64.elf,ELF,x86_64,exec,88.53,140,partially-ready,45.1,47,22,914,14,libcrypto.so.3;liboqs.so.5;libgcrypt.so.20;libc.so.6,near the 100 MB upload ceiling; stress test for parsing
+21-kernel-module.ko.elf,ELF,x86_64,obj,0.32,14,quantum-vulnerable,0.0,13,3,122,2,,relocatable object standing in for a signed kernel module
+22-sparc-legacy-daemon.elf,ELF,sparc,exec,0.18,16,partially-ready,12.5,23,3,134,4,libcrypto.so.0.9.8;libc.so.6,very old SPARC daemon with OpenSSL 0.9.8
+23-cryptotool.x64.exe,PE32+,x86_64,exe,1.29,42,partially-ready,3.6,16,7,305,5,advapi32.dll;bcrypt.dll;crypt32.dll;cryptoki.dll;kernel32.dll;msvcrt.dll;ncrypt.dll;secur32.dll;tbs.dll;wintrust.dll,signed CNG-based command line tool
+24-legacy-crypto.x86.exe,PE32,x86,exe,0.47,24,partially-ready,6.2,33,5,239,9,advapi32.dll;bcrypt.dll;crypt32.dll;cryptoki.dll;kernel32.dll;msvcr71.dll;ncrypt.dll;secur32.dll;tbs.dll;wintrust.dll,"32-bit legacy: no ASLR/DEP/CFG, unsigned, CryptoAPI MD5"
+25-pqc-provider.x64.dll,PE32+,x86_64,dll,1.57,48,quantum-ready,100.0,3,6,201,1,hsslms.dll;kernel32.dll;oqs.dll;pqclean.dll;pqcrystals.dll;xmss.dll,CNG-style provider DLL exporting post-quantum primitives
+26-filter-driver.x64.sys,PE32+,x86_64,sys,1.28,18,quantum-vulnerable,0.0,6,4,162,2,bcrypt.dll;crypt32.dll;cryptoki.dll;ksecdd.sys;msvcrt.dll;ncrypt.dll;ntoskrnl.exe;secur32.dll,signed kernel filter driver using ksecdd
+27-unsigned-injector.x64.exe,PE32+,x86_64,exe,2.05,10,partially-ready,12.5,32,4,76,6,advapi32.dll;cryptoki.dll;kernel32.dll;msvcrt.dll,"unsigned, no mitigations, heavy process-injection import set"
+28-update-agent.x64.exe,PE32+,x86_64,exe,3.5,38,partially-ready,4.0,21,12,324,4,advapi32.dll;bcrypt.dll;kernel32.dll;libcrypto-3-x64.dll;msvcrt.dll;ncrypt.dll;tbs.dll;wintrust.dll,update agent carrying an embedded CAB-like archive and cert chain
+29-installer-bundle.x86.exe,PE32,x86,exe,8.08,20,quantum-vulnerable,0.0,21,15,287,7,advapi32.dll;bcrypt.dll;crypt32.dll;kernel32.dll;msvcrt.dll;ncrypt.dll;secur32.dll,installer with many embedded containers
+30-schannel-client.x64.exe,PE32+,x86_64,exe,0.87,34,partially-ready,4.0,11,6,253,3,advapi32.dll;bcrypt.dll;crypt32.dll;cryptoki.dll;kernel32.dll;msvcrt.dll;ncrypt.dll;secur32.dll;tbs.dll;wintrust.dll,SSPI/Schannel TLS client; classical suites only
+31-arm64-service.exe,PE32+,arm64,exe,0.96,30,partially-ready,60.9,6,5,192,2,bcrypt.dll;crypt32.dll;kernel32.dll;msvcrt.dll;ncrypt.dll;oqs.dll;pqclean.dll,Windows on ARM64 service with partial PQC support
+32-legacy-vpn-client.x86.exe,PE32,x86,exe,0.75,26,quantum-vulnerable,0.0,31,6,248,8,bcrypt.dll;crypt32.dll;kernel32.dll;libcrypto-3-x64.dll;msvcrt.dll;ncrypt.dll,"3DES/RC4 era VPN client, unsigned"
+33-bulk-file-encryptor.x64.exe,PE32+,x86_64,exe,1.2,28,partially-ready,5.0,22,5,186,6,advapi32.dll;bcrypt.dll;crypt32.dll;cryptoki.dll;kernel32.dll;msvcrt.dll;ncrypt.dll;tbs.dll,file-encryption utility fixture: crypto plus mass file APIs
+34-huge-suite.x64.exe,PE32+,x86_64,exe,78.3,120,partially-ready,42.2,46,20,812,12,advapi32.dll;bcrypt.dll;crypt32.dll;cryptoki.dll;hsslms.dll;kernel32.dll;libcrypto-3-x64.dll;msvcrt.dll;ncrypt.dll;oqs.dll;pqclean.dll;pqcrystals.dll;xmss.dll,large Windows suite near the upload ceiling
+35-resource-only.x86.dll,PE32,x86,dll,2.63,0,not-measured,0.0,3,8,121,1,kernel32.dll;msvcrt.dll,resource DLL with no crypto - negative control for the PE path
+36-macos-crypto-cli.arm64.macho,Mach-O,arm64,exec,1.0,32,partially-ready,5.0,17,6,244,4,/usr/lib/libSystem.B.dylib;/System/Library/Frameworks/Security.framework/Versions/A/Security;/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation,signed arm64 CLI using CommonCrypto and Security.framework
+37-macos-crypto-cli.x86_64.macho,Mach-O,x86_64,exec,1.02,34,quantum-vulnerable,0.0,22,6,234,4,/usr/lib/libSystem.B.dylib;/usr/local/opt/openssl/lib/libcrypto.3.dylib,Intel counterpart linking Homebrew OpenSSL
+38-universal-agent.macho,Mach-O universal,x86_64+arm64,exec,1.64,80,partially-ready,60.3,22,14,446,6,/usr/lib/libSystem.B.dylib;/usr/local/lib/liboqs.0.dylib,"universal binary: two slices, PQC-capable"
+39-libpqc.1.dylib,Mach-O,arm64,dylib,1.31,44,quantum-ready,100.0,6,5,181,1,/usr/lib/libSystem.B.dylib,post-quantum dylib - quantum ready
+40-legacy-md5-tool.x86_64.macho,Mach-O,x86_64,exec,0.49,22,quantum-vulnerable,0.0,33,5,207,7,/usr/lib/libSystem.B.dylib,"unsigned, non-PIE, executable stack, MD5/SHA-1 heavy"
+41-security-kext.macho,Mach-O,arm64,kext,0.39,16,quantum-vulnerable,0.0,12,4,152,2,/System/Library/Kernels/kernel,kernel extension bundle
+42-plugin-bundle.macho,Mach-O,arm64,bundle,0.7,26,quantum-vulnerable,0.0,10,5,173,3,/usr/lib/libSystem.B.dylib;/usr/local/lib/libsodium.23.dylib,loadable bundle using libsodium
+43-encrypted-app.arm64.macho,Mach-O,arm64,exec,2.49,18,partially-ready,11.1,13,3,63,3,/usr/lib/libSystem.B.dylib,LC_ENCRYPTION_INFO_64 present; high-entropy text
+44-universal-3arch.macho,Mach-O universal,x86_64+arm64+arm64e,exec,2.72,108,partially-ready,52.5,34,18,609,9,/usr/lib/libSystem.B.dylib;/usr/local/lib/libcrypto.3.dylib,three-slice universal binary
+45-huge-macos-suite.arm64.macho,Mach-O,arm64,exec,62.28,110,partially-ready,43.6,37,18,710,10,/usr/lib/libSystem.B.dylib;/System/Library/Frameworks/Security.framework/Versions/A/Security;/usr/local/lib/liboqs.0.dylib;/usr/local/lib/libcrypto.3.dylib,large macOS suite near the upload ceiling
+46-clean-tool.arm64.macho,Mach-O,arm64,exec,0.21,0,not-measured,0.0,3,1,70,0,/usr/lib/libSystem.B.dylib,negative control for the Mach-O path: nothing to report
+47-wolfssl-embedded.aarch64.elf,ELF,aarch64,exec,0.39,28,quantum-vulnerable,0.0,20,5,185,5,libwolfssl.so.35;libc.so.6,wolfSSL embedded target
+48-nss-browser-helper.x86_64.elf,ELF,x86_64,dyn,1.59,40,partially-ready,3.8,23,7,263,3,libnss3.so;libnspr4.so;libc.so.6,NSS/PK11 consumer
+49-sodium-messaging.x86_64.elf,ELF,x86_64,exec,0.66,26,partially-ready,6.7,14,5,194,4,libsodium.so.23;libc.so.6,"libsodium messaging client: modern symmetric, classical asymmetric"
+50-firmware-signer.x86_64.elf,ELF,x86_64,exec,0.99,34,quantum-ready,100.0,10,8,213,3,libhsslms.so.1;libxmss.so.0;libc.so.6,LMS/XMSS firmware signing tool - stateful hash-based signatures

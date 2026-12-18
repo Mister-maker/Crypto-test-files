@@ -1,0 +1,82 @@
+============================================================================================================
+file                                      declared          file(1) says                                    sym%   libs  objs
+============================================================================================================
+01-openssl-tls-server.x86_64.elf          ELF               ELF 64-bit LSB executable, x86-64, version 1   100.0    4/4    33
+02-pqc-gateway.x86_64.elf                 ELF               ELF 64-bit LSB pie executable, x86-64, versi   100.0    4/4    34
+03-hybrid-vpn-daemon.x86_64.elf           ELF               ELF 64-bit LSB executable, x86-64, version 1   100.0    3/3    28
+04-gnupg-agent.x86_64.elf                 ELF               ELF 64-bit LSB executable, x86-64, version 1   100.0    3/3    12
+05-legacy-cgi-handler.x86.elf             ELF               ELF 32-bit LSB executable, Intel 80386, vers   100.0    2/2    10
+06-iot-telemetry-agent.arm.elf            ELF               ELF 32-bit LSB executable, ARM, version 1 (S   100.0    3/3    31
+07-plc-runtime.arm.elf                    ELF               ELF 32-bit LSB executable, ARM, version 1 (S     n/a    1/1    10
+08-router-httpd.mips.elf                  ELF               ELF 32-bit LSB executable, MIPS, MIPS-I vers   100.0    2/2    11
+09-edge-proxy.aarch64.elf                 ELF               ELF 64-bit LSB pie executable, ARM aarch64,    100.0    3/3    37
+10-kms-agent.aarch64.elf                  ELF               ELF 64-bit LSB executable, ARM aarch64, vers   100.0    4/4    31
+11-libcrypto-shim.so.3                    ELF               ELF 64-bit LSB pie executable, x86-64, versi   100.0    2/2    21
+12-libpqc.so.1                            ELF               ELF 64-bit LSB pie executable, x86-64, versi   100.0    2/2    14
+13-packed-dropper.x86_64.elf              ELF               ELF 64-bit LSB executable, x86-64, version 1   100.0    1/1    51
+14-sensor-node.riscv64.elf                ELF               ELF 64-bit LSB executable, UCB RISC-V, soft-   100.0    2/2    12
+15-batch-processor.ppc64.elf              ELF               ELF 64-bit LSB executable, 64-bit PowerPC or   100.0    2/2    35
+16-debug-build-symbols.x86_64.elf         ELF               ELF 64-bit LSB pie executable, x86-64, versi   100.0    4/4    40
+17-no-crypto-utility.x86_64.elf           ELF               ELF 64-bit LSB executable, x86-64, version 1     n/a    1/1     3
+18-mixed-posture-app.x86_64.elf           ELF               ELF 64-bit LSB pie executable, x86-64, versi   100.0    5/5    29
+19-static-monolith.x86_64.elf             ELF               ELF 64-bit LSB executable, x86-64, version 1   100.0    0/0    54
+20-huge-appliance-image.x86_64.elf        ELF               ELF 64-bit LSB executable, x86-64, version 1   100.0    4/4    80
+21-kernel-module.ko.elf                   ELF               ELF 64-bit LSB relocatable, x86-64, version    100.0    0/0     5
+22-sparc-legacy-daemon.elf                ELF               ELF 32-bit LSB executable, SPARC, version 1    100.0    2/2    11
+23-cryptotool.x64.exe                     PE32+             PE32+ executable (console) x86-64, for MS Wi   100.0  10/10    24
+24-legacy-crypto.x86.exe                  PE32              PE32 executable (GUI) Intel 80386 (stripped    100.0  10/10    13
+25-pqc-provider.x64.dll                   PE32+             PE32+ executable (DLL) (console) x86-64, for   100.0    6/6    18
+26-filter-driver.x64.sys                  PE32+             PE32+ executable (DLL) (native) x86-64 (stri   100.0    8/8    39
+27-unsigned-injector.x64.exe              PE32+             PE32+ executable (console) x86-64 (stripped    100.0    4/4    38
+28-update-agent.x64.exe                   PE32+             PE32+ executable (console) x86-64, for MS Wi   100.0    8/8    49
+29-installer-bundle.x86.exe               PE32              PE32 executable (GUI) Intel 80386 (stripped    100.0    7/7    81
+30-schannel-client.x64.exe                PE32+             PE32+ executable (console) x86-64 (stripped    100.0  10/10    35
+31-arm64-service.exe                      PE32+             PE32+ executable (console) Aarch64 (stripped   100.0    7/7    25
+32-legacy-vpn-client.x86.exe              PE32              PE32 executable (console) Intel 80386 (strip   100.0    6/6    18
+33-bulk-file-encryptor.x64.exe            PE32+             PE32+ executable (console) x86-64 (stripped    100.0    8/8     2
+34-huge-suite.x64.exe                     PE32+             PE32+ executable (console) x86-64, for MS Wi    99.2  13/13    70
+35-resource-only.x86.dll                  PE32              PE32 executable (DLL) (console) Intel 80386      n/a    2/2    10
+36-macos-crypto-cli.arm64.macho           Mach-O            Mach-O 64-bit executable arm64                 100.0    3/3    15
+37-macos-crypto-cli.x86_64.macho          Mach-O            Mach-O 64-bit executable x86_64                100.0    2/2    35
+38-universal-agent.macho                  Mach-O universal  Mach-O universal binary with 2 architectures    75.0    2/2    65
+39-libpqc.1.dylib                         Mach-O            Mach-O 64-bit dynamically linked shared libr   100.0    1/1    14
+40-legacy-md5-tool.x86_64.macho           Mach-O            Mach-O 64-bit executable x86_64                100.0    1/1    10
+41-security-kext.macho                    Mach-O            Mach-O 64-bit kext bundle arm64                100.0    1/1    28
+42-plugin-bundle.macho                    Mach-O            Mach-O 64-bit bundle arm64                     100.0    2/2     9
+43-encrypted-app.arm64.macho              Mach-O            Mach-O 64-bit executable arm64                 100.0    1/1    35
+44-universal-3arch.macho                  Mach-O universal  Mach-O universal binary with 3 architectures    50.9    2/2    51
+45-huge-macos-suite.arm64.macho           Mach-O            Mach-O 64-bit executable arm64                 100.0    4/4    64
+46-clean-tool.arm64.macho                 Mach-O            Mach-O 64-bit executable arm64                   n/a    1/1     3
+47-wolfssl-embedded.aarch64.elf           ELF               ELF 64-bit LSB executable, ARM aarch64, vers   100.0    2/2    13
+48-nss-browser-helper.x86_64.elf          ELF               ELF 64-bit LSB pie executable, x86-64, versi   100.0    3/3    45
+49-sodium-messaging.x86_64.elf            ELF               ELF 64-bit LSB executable, x86-64, version 1   100.0    2/2    14
+50-firmware-signer.x86_64.elf             ELF               ELF 64-bit LSB executable, x86-64, version 1   100.0    3/3    21
+
+==============================================================================
+CORPUS SUMMARY
+==============================================================================
+  binaries                 50
+  total_size_mb            343.2
+  crypto_functions         2,165
+  security_findings        1,086
+  embedded_objects         381
+  strings                  13,677
+  secrets                  247
+  total_data_points        17,966
+  largest file             88.53 MB (limit 100)
+  formats                  {'ELF': 26, 'PE32+': 9, 'PE32': 4, 'Mach-O': 9, 'Mach-O universal': 2}
+  architectures            {'x86_64': 26, 'x86': 5, 'arm': 2, 'mips': 1, 'aarch64': 3, 'riscv': 1, 'ppc64': 1, 'sparc': 1, 'arm64': 8, 'x86_64+arm64': 1, 'x86_64+arm64+arm64e': 1}
+  kinds                    {'exec': 26, 'dyn': 5, 'so': 2, 'obj': 1, 'exe': 10, 'dll': 2, 'sys': 1, 'dylib': 1, 'kext': 1, 'bundle': 1}
+  quantum readiness        {'partially-ready': 32, 'not-measured': 4, 'quantum-vulnerable': 10, 'quantum-ready': 4}
+  distinct algorithms      155
+  crypto types             {'certificate': 66, 'rng': 95, 'password-hash': 55, 'signature': 470, 'key-management': 266, 'cipher': 270, 'key-exchange': 120, 'hash': 265, 'tls': 93, 'pki': 31, 'kdf': 91, 'encoding': 33, 'mac': 70, 'aead': 63, 'kem': 177}
+  quantum status spread    {'quantum-vulnerable': 961, 'not-applicable': 167, 'grover-reduced': 546, 'quantum-safe': 402, 'hybrid': 89}
+  origin spread            {'imported': 1212, 'internal': 953}
+  crypto libraries         22 -> {'openssl': 868, 'internal': 404, 'liboqs': 251, 'libgcrypt': 86, 'bcrypt': 58, 'pqclean': 54, 'mbedtls': 48, 'Security': 42}
+  finding severities       {'MEDIUM': 170, 'HIGH': 444, 'LOW': 170, 'CRITICAL': 302}
+  finding categories       {'unsafe-function': 313, 'weak-random': 35, 'broken-or-risky-algorithm': 245, 'obsolete-protocol': 17, 'hardcoded-key': 19, 'hardening': 142, 'embedded-secret': 247, 'embedded-private-key': 33, 'certificate-problem': 35}
+  distinct CWEs            26
+  embedded object types    {'pem-block': 66, 'json-config': 35, 'x509-certificate-chain': 29, 'x509-certificate-der': 66, 'ca-bundle': 26, 'pkcs7-signature': 35, 'pqc-certificate': 19, 'zip-archive': 10, 'tar-archive': 19, 'gzip-stream': 15, 'base64-blob': 20, 'nested-elf': 12, 'jpeg-image': 8, 'sqlite-database': 9, 'png-image': 12}
+  secret types             15
+
+  failures: none

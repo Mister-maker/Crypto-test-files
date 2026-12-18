@@ -1,0 +1,51 @@
+file,category,size_mb,shannon_entropy,min_entropy,chi_square,chi_square_verdict,compression_ratio,monte_carlo_pi,serial_correlation,byte_coverage_pct,nist_passed,nist_run,sq_passed,randomness_quality,crypto_suitability,description
+01-csprng-os-urandom.bin,cryptographic,4.19,8.0,7.9705,259.3,pass,1.000307,3.140901,-0.000133,100.0,14,14,8,Excellent,Suitable,Operating-system CSPRNG output (getrandom)
+02-csprng-aes256-ctr.bin,cryptographic,4.19,8.0,7.9647,267.07,pass,1.000307,3.140475,-0.000342,100.0,22,22,8,Excellent,Suitable,AES-256-CTR keystream
+03-csprng-chacha20.bin,cryptographic,4.19,8.0,7.9699,275.31,pass,1.000307,3.141717,-0.000258,100.0,22,22,8,Excellent,Suitable,ChaCha20 keystream
+04-qrng-capture-vendor-a.bin,quantum-source,8.39,8.0,7.9796,219.01,pass,1.000306,3.146343,6.6e-05,100.0,22,22,8,Excellent,Suitable,"Labelled as a QRNG vendor capture; statistically indistinguishable from a CSPRNG, which is exactly the point the summary text makes"
+05-qrng-capture-vendor-b.bin,quantum-source,4.19,8.0,7.9668,269.96,pass,1.000307,3.138777,-0.000198,100.0,14,14,8,Excellent,Suitable,Second QRNG-labelled capture from a different vendor
+06-drbg-hmac-sha256.bin,cryptographic,4.19,8.0,7.9672,225.4,pass,1.000307,3.138987,0.000176,100.0,22,22,8,Excellent,Suitable,NIST SP 800-90A HMAC-DRBG
+07-drbg-hash-sha512.bin,cryptographic,4.19,8.0,7.9677,244.72,pass,1.000307,3.140223,0.000508,100.0,13,14,8,Excellent,Suitable,Hash-DRBG built on SHA-512
+08-drbg-ctr-aes256.bin,cryptographic,4.19,8.0,7.9651,225.29,pass,1.000307,3.140703,-0.000503,100.0,22,22,8,Excellent,Suitable,CTR-DRBG built on AES-256
+09-conditioned-sha256-extractor.bin,conditioned,2.1,7.9999,7.9592,239.07,pass,1.000308,3.140983,-0.000782,100.0,22,22,8,Excellent,Suitable,Low-rate biased physical entropy compressed 4:1 through SHA-256
+10-whitened-von-neumann.bin,conditioned,1.05,7.9998,7.9285,267.4,pass,1.000311,3.144803,-0.000671,100.0,14,14,8,Excellent,Suitable,63/37 biased bit source through a von Neumann extractor
+11-whitened-xor-folded.bin,conditioned,2.1,7.0,6.9715,2097424.75,fail,0.878537,3.136623,0.000917,50.0,2,14,3,Poor,Unsuitable,"Two stuck-bit streams XOR-folded. The fold cancels one defect and pins bit 3 high in every byte, so entropy lands at exactly 7.0 - a whitening step that makes things worse"
+12-prng-lcg-glibc.bin,weak-prng,4.19,7.9544,7.649,262229.85,fail,1.000307,3.139731,-0.048766,100.0,3,14,5,Poor,Unsuitable,"glibc-style 31-bit LCG, full state emitted"
+13-prng-lcg-java48.bin,weak-prng,4.19,8.0,7.9666,272.94,pass,1.000307,3.142275,-5.7e-05,100.0,22,22,8,Excellent,Suitable,java.util.Random upper 32 bits: passes the whole battery while remaining trivially predictable from two consecutive outputs
+14-prng-lcg-low-byte.bin,weak-prng,4.19,8.0,8.0,0.0,pass,0.003958,3.125001,0.017166,100.0,10,22,5,Fair,Unsuitable,"Low byte of an LCG: full entropy per byte, but the short-period low bits fail half the battery"
+15-prng-mersenne-twister.bin,weak-prng,4.19,8.0,7.9715,215.56,pass,1.000307,3.140667,-0.000253,100.0,22,22,8,Excellent,Suitable,MT19937: passes the statistical battery yet is fully predictable from 624 outputs - the case statistics cannot catch
+16-prng-xorshift32.bin,weak-prng,4.19,8.0,7.9732,279.27,pass,1.000307,3.143583,-0.000232,100.0,20,22,8,Excellent,Suitable,"xorshift32: clears 20 of 22 tests, failing only the ones that look for linear structure"
+17-prng-middle-square.bin,weak-prng,2.1,1.004,1.0003,266232074.64,fail,0.001229,3.999897,-0.996216,83.2,0,14,0,Poor,Unsuitable,"Von Neumann middle-square, degenerates quickly"
+18-prng-lfsr16.bin,weak-prng,2.1,8.0,7.9996,0.13,pass,1.00031,3.15277,-4.8e-05,100.0,17,22,7,Good,Unsuitable,"16-bit LFSR with period 65535: the file repeats every 8 KiB, yet byte statistics stay clean"
+19-prng-rc4-keystream.bin,weak-prng,4.19,8.0,7.9679,250.18,pass,1.000307,3.145053,6.5e-05,100.0,22,22,8,Excellent,Suitable,"RC4 keystream: its documented biases need far more than 4 MB to surface, so it passes cleanly here"
+20-prng-seed-reuse-64k.bin,weak-prng,4.19,7.997,7.7712,17177.5,fail,1.000307,3.127929,0.003134,100.0,5,14,6,Poor,Unsuitable,CSPRNG re-seeded with a fixed seed every 64 KiB
+21-biased-bits-60-40.bin,biased,2.1,7.7677,5.9021,771630.62,fail,0.978647,2.946559,0.001514,100.0,2,14,4,Poor,Unsuitable,Raw bit source with P(1)=0.60
+22-biased-bits-52-48.bin,biased,2.1,7.9907,7.536,27190.47,fail,1.000308,3.130798,-0.000532,100.0,2,14,6,Poor,Unsuitable,A 52/48 bias is invisible to the eye and to entropy alone (7.99 bits) but the monobit and cumulative-sums tests catch it immediately
+23-ring-oscillator-raw.bin,raw-hardware,2.1,6.9889,4.3117,5145189.41,fail,0.888191,1.913557,0.011328,100.0,5,14,2,Poor,Unsuitable,"Unconditioned ring-oscillator jitter, serially correlated"
+24-adc-lsb-noise-raw.bin,raw-hardware,2.1,7.9029,6.7694,343190.11,fail,0.743629,2.871463,0.996592,100.0,1,14,1,Poor,Unsuitable,Three noisy ADC LSBs on a slow deterministic ramp
+25-markov-correlated.bin,biased,2.1,7.9999,7.9525,298.72,fail,0.924755,3.078132,0.53073,100.0,14,22,4,Fair,Unsuitable,"First-order Markov source: near-perfect entropy and byte histogram, caught by serial correlation"
+26-stuck-bit-b3.bin,hardware-fault,4.19,7.0,6.9799,4194577.35,fail,0.878523,3.141273,0.000228,50.0,2,14,2,Poor,Unsuitable,CSPRNG with bit 3 stuck low - a failed entropy chip
+27-truncated-4bit-entropy.bin,hardware-fault,4.19,4.0,3.9961,62914746.66,fail,0.569528,4.0,0.000168,6.25,5,22,2,Poor,Unsuitable,Only the low nibble carries entropy
+28-skewed-min-entropy.bin,biased,4.19,6.4578,1.7232,96346886.6,fail,0.868292,3.364665,-0.000134,100.0,2,14,3,Poor,Unsuitable,One byte value accounts for 30% of the stream
+29-base64-text.bin,structured-text,4.19,5.6575,4.506,19634303.42,fail,0.182158,4.0,-0.05593,23.44,2,14,0,Poor,Unsuitable,Base64-encoded log text - reproduces the example in the tool screenshot
+30-ascii-server-log.bin,structured-text,4.19,5.2109,3.324,34552154.25,fail,0.181206,3.927538,0.218851,21.88,1,14,0,Poor,Unsuitable,Plain ASCII server log
+31-json-telemetry.bin,structured-text,4.19,4.7158,2.5662,59990384.77,fail,0.149692,3.689854,0.365902,18.36,1,14,0,Poor,Unsuitable,Newline-delimited JSON telemetry
+32-hex-string-dump.bin,structured-text,4.19,4.0531,4.0171,61120117.33,fail,0.577166,3.922528,-0.001495,6.64,1,14,1,Poor,Unsuitable,"Hex text: 16-symbol alphabet, 4 bits per byte at best"
+33-csv-numeric-export.bin,structured-text,4.19,4.3637,3.3584,57824513.76,fail,0.354235,3.828484,0.458644,13.67,1,14,0,Poor,Unsuitable,CSV sensor export
+34-utf16le-text.bin,structured-text,4.19,3.6054,1.0,273927188.3,fail,0.107631,0.13404,-0.7841,22.27,1,14,0,Poor,Unsuitable,UTF-16LE text - every second byte is zero
+35-xml-config-dump.bin,structured-text,4.19,4.6411,2.9949,56430914.93,fail,0.094587,3.859306,0.409169,19.14,1,14,0,Poor,Unsuitable,XML configuration dump
+36-all-zeros.bin,degenerate,4.19,0.0,-0.0,1069547520.0,fail,0.000974,0.0,,0.39,0,14,0,Poor,Unsuitable,Constant 0x00 - entropy floor
+37-all-ones-ff.bin,degenerate,2.1,0.0,-0.0,534773760.0,fail,0.00098,0.0,,0.39,0,14,0,Poor,Unsuitable,Constant 0xFF
+38-counter-32bit-le.bin,degenerate,4.19,6.2649,1.902,78643200.0,fail,0.345757,0.766795,-0.000535,100.0,1,14,2,Poor,Unsuitable,Little-endian 32-bit incrementing counter
+39-sequential-bytes.bin,degenerate,4.19,8.0,8.0,0.0,pass,0.003958,2.843757,0.976654,100.0,8,22,4,Poor,Unsuitable,0x00..0xFF repeated: a perfectly uniform histogram with zero randomness. Chi-square passes while every structural test fails - the sharpest test of whether a scanner relies on distribution alone
+40-repeating-pattern-256b.bin,degenerate,4.19,7.1898,5.6781,4063232.0,fail,0.003963,3.312507,-0.020218,63.67,2,14,0,Poor,Unsuitable,A random 256-byte block repeated to fill the file
+41-sparse-single-bit.bin,degenerate,2.1,0.0262,0.0028,532678912.74,fail,0.005654,0.00206,-0.000714,3.52,0,14,1,Poor,Unsuitable,Mostly zero with isolated single bits set
+42-duplicated-halves.bin,degenerate,4.19,7.9999,7.9611,522.07,fail,1.000307,3.143427,0.000835,100.0,21,22,7,Excellent,Suitable,Strong random data whose second half repeats the first: passes every statistical test because none of them look for repetition at that scale
+43-gzip-compressed-corpus.bin,compressed,4.19,7.9979,7.7331,12441.26,fail,1.000307,3.116055,0.010921,100.0,2,14,6,Poor,Unsuitable,"Concatenated deflate streams: 7.998 bits of entropy, yet only 2 of 14 tests pass because the framing is periodic. Compressed data is not random data"
+44-jpeg-like-image.bin,media,4.19,7.9993,7.543,4610.59,fail,1.000307,3.122745,-0.004611,100.0,17,22,7,Good,Unsuitable,JPEG-shaped data with markers and stuffing
+45-pcm-audio-sine.bin,media,4.19,7.8968,6.888,570698.39,fail,0.990398,2.970933,-0.002926,100.0,15,22,5,Fair,Unsuitable,16-bit PCM sine mixture
+46-bitmap-gradient.bin,media,4.19,8.0,7.9664,197.73,pass,0.617826,2.837211,0.967343,100.0,1,14,4,Poor,Unsuitable,Raster gradient with a little dither noise
+47-aes-ecb-repeated-blocks.bin,cryptographic,4.19,7.9503,7.1926,286080.0,fail,0.006925,3.173841,0.013259,100.0,3,14,3,Poor,Unsuitable,"AES-ECB cycling 256 distinct plaintext blocks. Entropy is 7.95 and the byte histogram looks fine, but only 256 distinct 16-byte ciphertext blocks exist in the whole file, and the periodicity drags the battery down to 10/22"
+48-large-csprng-32mb.bin,cryptographic,33.55,8.0,7.9886,245.65,pass,1.000306,3.139617,-0.000167,100.0,22,22,8,Excellent,Suitable,32 MB CSPRNG sample for large-input handling
+49-large-structured-32mb.bin,structured-text,33.55,5.211,3.3241,276420444.63,fail,0.181111,3.927538,0.218901,21.88,1,14,0,Poor,Unsuitable,32 MB structured text for large-input handling
+50-large-mixed-64mb.bin,mixed,67.11,6.9011,2.3019,705965844.28,fail,1.000306,3.141093,0.401005,100.0,22,22,5,Poor,Unsuitable,"64 MB in five regions - CSPRNG, zeros, text, LCG, repeated pattern - with the CSPRNG first. A scanner that samples only the head will report a perfect 22/22; whole-file entropy is 6.9 and the verdict is Poor"
